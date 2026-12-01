@@ -114,7 +114,10 @@ export const DEFAULT_PARAMS: Params = {
   tp1Bps: 0,
   tp1PartBps: 5000,
   tpBps: 20_000,
-  slBps: 500,
+  // Widened 500->600: at 5% the round-trip curve fee (~2.5%) + drift to the
+  // floor stopped out marginal dips before they could bounce; 6% still caps
+  // downside near the floor entry while cutting fee-driven whipsaw exits.
+  slBps: 600,
   trailArmBps: 4000,
   trailBps: 2500,
   maxHold: 3000,
